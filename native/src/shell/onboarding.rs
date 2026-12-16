@@ -14,13 +14,13 @@ use serde_json::json;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc;
 
-const CARD_BG: Color = Color::hex(0x242426);
-const CARD_HOVER: Color = Color::hex(0x2e2e32);
-const MODAL_BG: Color = Color::hex(0x141416);
+const CARD_BG: Color = Color::hex(0x0c0c10);
+const CARD_HOVER: Color = Color::hex(0x14141b);
+const MODAL_BG: Color = Color::hex(0x060608);
 const BADGE_BG: Color = Color::hex(0x7c7c80);
-const CLOSE_BG: Color = Color::hex(0x4e4e52);
-const PILL_BG: Color = Color::hex(0x2a2a2e);
-const FIELD_PILL_BG: Color = Color::hex(0x4a4a4e);
+const CLOSE_BG: Color = Color::hex(0x282832);
+const PILL_BG: Color = Color::hex(0x181820);
+const FIELD_PILL_BG: Color = Color::hex(0x1d1d26);
 
 // how long the splash stays before auto-advancing to the first-time question
 const SPLASH_SECS: f32 = 2.6;
@@ -1359,14 +1359,14 @@ fn draw_welcome(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: 
     // draw the rounded-left dot-matrix swipe panel on the right
     scene.push_opacity(panel_a);
     scene.push_clip(panel_rect, 72.0);
-    scene.fill_corners(panel_rect, [72.0, 0.0, 0.0, 72.0], Color::hex(0x0f0f11));
+    scene.fill_corners(panel_rect, [72.0, 0.0, 0.0, 72.0], Color::hex(0x07070a));
     draw_dot_grid(scene, panel_rect, 22.0, 2.2, 0.15, time, anim);
     if let Some(art) = shell.onboarding.swipe_art {
         let wave = if anim { (time * 2.2).sin() * 7.0 } else { 0.0 };
-        let art_w = (panel_w * 1.02).min(470.0);
-        let art_h = art_w * (320.0 / 480.0);
-        let art_y = (full.h - art_h) * 0.5 - 16.0;
-        scene.image(art, Rect::new(panel_x + 48.0 + wave, art_y, art_w, art_h), 0.0, 0.80 + 0.20 * swipe);
+        let art_size = (panel_w * 0.68).min(320.0);
+        let art_x = panel_x + (panel_w - art_size) * 0.5 + wave;
+        let art_y = (full.h - art_size) * 0.5;
+        scene.image(art, Rect::new(art_x, art_y, art_size, art_size), 0.0, 0.85 + 0.15 * swipe);
     }
     scene.pop_clip();
     scene.pop_opacity();
@@ -1447,12 +1447,11 @@ fn lerp_color(a: Color, b: Color, t: f32) -> Color {
     Color::rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t)
 }
 
-// draws the KuroMusic waves for the welcome swipe panel
+// draws the KuroMusic K mark for the welcome swipe panel
 fn upload_welcome_art(gpu: &Gpu, renderer: &mut Renderer) -> Option<ImageId> {
-    let waves_svg = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="960" height="640">
-  <g transform="translate(0 0.9) scale(0.6575)"><path d="M6.73729 316.937C20.201 294.159 49.6986 286.649 72.4033 300.174H72.4277C237.603 398.282 510.121 407.302 667.823 359.439C693.147 351.759 719.927 366.055 727.602 391.378C735.276 416.715 720.992 443.477 695.649 451.176C514.618 506.132 213.674 495.514 23.5058 382.622C0.678772 369.103 -6.78757 339.685 6.73729 316.937ZM77.8135 154.865C89.38 136.046 113.982 130.11 132.77 141.676C270.528 226.369 480.519 250.891 643.46 201.43C664.592 195.047 686.911 206.957 693.324 228.052C699.689 249.184 687.774 271.46 666.679 277.886C480.555 334.36 249.169 307.004 90.9707 209.79C72.1827 198.224 66.247 173.628 77.8135 154.865ZM140.542 15.3012C149.722 0.246392 169.428 -4.52761 184.482 4.71335C304.811 78.2128 456.29 94.8593 634.684 54.101C651.874 50.1843 669.01 60.9551 672.927 78.1518C676.862 95.3486 666.134 112.484 648.9 116.401C453.677 161.021 286.219 141.799 151.129 59.2417C136.074 50.0006 131.301 30.3561 140.542 15.3012Z" fill="#FFFFFF" fill-opacity="0.32"/></g>
-</svg>"##;
-    upload_svg(gpu, renderer, waves_svg, 960, 640)
+    let raw = include_str!("../../assets/icons/kuro.svg");
+    let logo_svg = raw.replace("currentColor", "#ffffff").replace("<svg ", "<svg opacity=\"0.30\" ");
+    upload_svg(gpu, renderer, &logo_svg, 640, 640)
 }
 
 fn upload_svg(gpu: &Gpu, renderer: &mut Renderer, svg: &str, w: u32, h: u32) -> Option<ImageId> {
