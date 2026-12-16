@@ -1,0 +1,21 @@
+[package]
+name = "kuromusic-login"
+version = "1.0.0"
+description = "KuroMusic's YouTube Music sign-in window: opens once, hands back the cookies, exits"
+authors = ["KuroMusic"]
+edition = "2021"
+
+[dependencies]
+gtk = "0.19"
+# the login window only exists while someone connects an account; requiring webkit 2.40
+# buys the modern javascript and cookie apis, and every desktop from 2023 on has it
+webkit2gtk = { version = "3.0", features = ["v2_40"] }
+javascriptcore-rs = "2"
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true

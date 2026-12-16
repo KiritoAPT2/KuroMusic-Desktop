@@ -169,6 +169,23 @@ cargo build --release --manifest-path native/Cargo.toml   # build only
 ./scripts/build-linux.sh --deps --install                 # or everything at once
 ```
 
+### The YouTube Music sign-in window
+
+Signing in to your own account is optional and off until you ask for it. The window that does the signing in is a **separate binary** (`login/`), because it links a whole web engine and the player should never carry that weight or risk: it is only started while you connect an account, it keeps every cookie in memory (no profile is ever written), and it disappears when it is done.
+
+It needs WebKitGTK's headers, which the build script above already installs on the distros that ship it:
+
+```bash
+sudo apt install -y libwebkit2gtk-4.1-dev libgtk-3-dev   # Debian, Ubuntu, Mint
+sudo dnf install -y webkit2gtk4.1-devel gtk3-devel       # Fedora
+```
+
+```bash
+cargo build --release --manifest-path login/Cargo.toml
+```
+
+If you skip it, everything else works exactly the same and the account row simply says the window isn't installed. The session itself is kept in your system's keychain (Secret Service on Linux, Credential Manager on Windows, Keychain on macOS), never in your library file, a backup or a paired phone. Windows and macOS still need the same window built on WebView2 and WKWebView, so for now the row there says it isn't available yet.
+
 ### Optional keys
 
 KuroMusic builds fine without these, people then type their own under Settings → Integrations. To bake them in, set them in your terminal before building (or as repository secrets for the GitHub workflow):

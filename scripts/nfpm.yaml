@@ -18,6 +18,12 @@ contents:
     dst: /usr/bin/kuromusic
     file_info:
       mode: 0755
+  # the YouTube Music sign-in window, a separate binary the player only starts when someone
+  # connects an account; it is simply absent on builds made without webkit's headers
+  - src: build/linux/kuromusic-login
+    dst: /usr/bin/kuromusic-login
+    file_info:
+      mode: 0755
   - src: build/linux/kuromusic.desktop
     dst: /usr/share/applications/kuromusic.desktop
     file_info:
@@ -52,6 +58,7 @@ overrides:
       - mesa-vulkan-drivers
       - ffmpeg
       - xdg-desktop-portal
+      - libwebkit2gtk-4.1-0
   rpm:
     depends:
       - alsa-lib
@@ -68,6 +75,7 @@ overrides:
       - mesa-vulkan-drivers
       - ffmpeg-free
       - xdg-desktop-portal
+      - webkit2gtk4.1
   archlinux:
     depends:
       - glibc

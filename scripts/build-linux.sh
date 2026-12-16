@@ -70,6 +70,7 @@ install_deps() {
 
 install_app() {
   local bin_src="native/target/release/kuro-native"
+  local login_src="login/target/release/kuromusic-login"
   local icon_src="native/assets/app-icons/icon.png"
   local bin_dir="$HOME/.local/bin"
   local apps_dir="$HOME/.local/share/applications"
@@ -82,6 +83,10 @@ install_app() {
 
   mkdir -p "$bin_dir" "$apps_dir" "$icons_dir"
   install -m 755 "$bin_src" "$bin_dir/kuromusic"
+  # the sign-in window is its own binary, launched only while someone connects an account
+  if [ -f "$login_src" ]; then
+    install -m 755 "$login_src" "$bin_dir/kuromusic-login"
+  fi
   cp "$icon_src" "$icons_dir/kuromusic.png"
 
   cat > "$apps_dir/kuromusic.desktop" <<EOF
@@ -125,6 +130,14 @@ fi
 ARCH="$(uname -m)"
 echo "Building KuroMusic release binary for $ARCH..."
 cargo build --release --manifest-path native/Cargo.toml
+
+# the YouTube Music sign-in window: a separate binary so the player never links a web engine
+if pkg-config --exists webkit2gtk-4.1 2>/dev/null; then
+  echo "Building the sign-in window..."
+  cargo build --release --manifest-path login/Cargo.toml
+else
+  echo "Skipping the sign-in window (webkit2gtk-4.1 isn't installed); YouTube Music sign-in stays off." >&2
+fi
 
 if [ "$INSTALL_APP" = true ]; then
   install_app
