@@ -1,11 +1,10 @@
 <div align="center">
 
-  <img src="native/assets/app-icons/icon.png" width="128" height="128" alt="KuroMusic icon"/>
+  <img src="native/assets/app-icons/icon.png" width="128" height="128" alt="KuroMusic Desktop icon"/>
 
   <h1>KuroMusic Desktop</h1>
 
-  <sub>wallahi its still on alpha</sub>
-  <br/><br/>
+  <p><strong>Native GPU-rendered desktop music player crafted in Rust, matching <a href="https://github.com/KiritoAPT2/KuroMusic">KuroMusic for Android</a>.</strong></p>
 
 <p align="center">
   <a href="https://github.com/KiritoAPT2/KuroMusic-Desktop/releases">
@@ -17,7 +16,7 @@
   <a href="https://github.com/KiritoAPT2/KuroMusic-Desktop/releases/latest">
     <img src="https://shieldcn.dev/github/release/KiritoAPT2/KuroMusic-Desktop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=cba6f7" alt="Release">
   </a>
-  <a href="#hhhh-how-to-install-3">
+  <a href="#installation">
     <img src="https://shieldcn.dev/badge/Desktop-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=94e2d5" alt="macOS, Windows and Linux">
   </a>
   <a href="https://github.com/KiritoAPT2/KuroMusic">
@@ -27,92 +26,104 @@
 </div>
 
 > [!WARNING]
-> KuroMusic Desktop is still in alpha, expect some bugs! Reporting them helps a lot.
+> KuroMusic Desktop is currently in active alpha development. Expect occasional rough edges and please report any issues you encounter!
 
 ---
 
+## Screenshots
 
-## Hhhh-how t..tt.to installl????
+### Home (`Hero + Aurora` & Floating Mini-Player)
+<p align="center">
+  <img src=".github/assets/home.png" alt="KuroMusic Desktop Home with Dynamic Aurora and Hero" width="100%"/>
+</p>
+
+### Full Player (`Now Playing & Ambient Backdrop`)
+<p align="center">
+  <img src=".github/assets/player.png" alt="KuroMusic Desktop Full Player" width="100%"/>
+</p>
+
+### Customisation (`Dark AMOLED & Aurora Settings`)
+<p align="center">
+  <img src=".github/assets/settings.png" alt="KuroMusic Desktop Dark AMOLED Settings" width="100%"/>
+</p>
+
+---
+
+## Highlights
+
+- **Kuro Aurora & Home Styles**: Switch between **Hero + Aurora**, **Aurora**, and **Cover wash** in Settings → Customisation. **Dynamic Aurora** extracts vibrant artwork accents in real time over a pure `#000000` background, or disable it to pick curated **Kuro Theme** presets and custom HSV colors.
+- **Dark AMOLED Desktop Experience**: Deep `#000000` / AMOLED frosted surfaces, collapsible glass navigation rail, full-height Queue & Lyrics side pane, and a compact floating bottom glass player pill.
+- **GPU-Accelerated Custom UI (`wgpu`)**: Renders via Vulkan, Metal, and DirectX 12 with custom AGSL runtime shaders for Aurora waves, ambient warped covers, progressive glass blur, and word-synced lyrics bloom.
+- **Audio Lab & Local Music**: 6-band parametric equalizer, AutoEq headphone profiles, crossfade transitions, and native FLAC / MP3 / M4A local library support.
+- **Kuro Link & Integrations**: Pair over LAN with [KuroMusic for Android](https://github.com/KiritoAPT2/KuroMusic), plus Discord Rich Presence, Last.fm, ListenBrainz, MPRIS, and Linux system tray controls.
+
+---
+
+## Installation
 
 1. Open the [latest release](https://github.com/KiritoAPT2/KuroMusic-Desktop/releases/latest).
-2. Download the file for your computer from the table below.
-3. Open it and you're in. KuroMusic checks for new versions by itself and updates in place
+2. Download the installer or package matching your OS from the table below.
+3. Install and launch **KuroMusic**.
 
-| Your computer | Download |
+| Operating System | Package / Installer |
 |---|---|
-| **Windows 10 or 11** | `KuroMusic-<version>-win64.exe`, or `KuroMusic-<version>-windows-x64.zip` if you'd rather unzip it |
-| **Old 32-bit Windows** | `KuroMusic-<version>-win32.exe` or `KuroMusic-<version>-windows-x86.zip` |
-| **Mac with Apple Silicon (M1 and newer)** | `KuroMusic-<version>-arm64.dmg` |
-| **Intel Mac** | `KuroMusic-<version>-x86_64.dmg`, or `KuroMusic-<version>-universal.dmg` which runs on both |
+| **Windows 10 / 11 (x64)** | `KuroMusic-<version>-win64.exe` or `KuroMusic-<version>-windows-x64.zip` |
+| **Windows (32-bit)** | `KuroMusic-<version>-win32.exe` or `KuroMusic-<version>-windows-x86.zip` |
+| **macOS (Apple Silicon)** | `KuroMusic-<version>-arm64.dmg` |
+| **macOS (Intel / Universal)** | `KuroMusic-<version>-x86_64.dmg` or `KuroMusic-<version>-universal.dmg` |
 | **Debian, Ubuntu, Mint, Pop!_OS** | `kuromusic_<version>_amd64.deb` |
 | **Fedora, Nobara** | `kuromusic-<version>-1.x86_64.rpm` |
-| **Arch, EndeavourOS, Manjaro, CachyOS** | `kuromusic-<version>-1-x86_64.pkg.tar.zst` |
-| **Any other Linux (x64)** | `KuroMusic-<version>-linux-x64.tar.gz` |
-| **Linux on ARM** | Build it yourself, see [How to build it yourself](#how-to-build-it-yourself) |
+| **Arch, CachyOS, Manjaro, EndeavourOS** | `kuromusic-<version>-1-x86_64.pkg.tar.zst` |
+| **Other Linux (x64)** | `KuroMusic-<version>-linux-x64.tar.gz` |
+| **Linux (ARM64)** | Build from source — see [Building from source](#building-from-source) |
 
-On a Mac, open the `.dmg` and drag KuroMusic into Applications. On Linux, install the `.deb`, `.rpm`, or `.pkg.tar.zst` with your package manager (or unpack the `.tar.gz` into `~/.local/bin`). The Linux packages don't update themselves, so grab the new one the same way when there's an update.
+On macOS, open the `.dmg` and drag **KuroMusic** into Applications. On Linux, install `.deb`, `.rpm`, or `.pkg.tar.zst` with your package manager (or extract `.tar.gz` into `~/.local/bin`).
 
 > [!TIP]
-> Only download KuroMusic from the releases page of this repo. A random link somewhere else could be a modified app, 
+> Only download KuroMusic Desktop directly from this repository's official releases page.
 
-### Animated covers need ffmpeg
+### Animated Covers Require `ffmpeg`
 
-Animated album covers are decoded by `ffmpeg`. Without it, covers stay still and everything else works fine.
+Animated album covers are decoded via `ffmpeg`. Without it installed, covers remain static while everything else keeps working normally.
 
 | System | Command |
 |---|---|
 | macOS | `brew install ffmpeg` |
 | Windows | `winget install ffmpeg` |
-| Linux | Your distro's `ffmpeg` package, like `sudo apt install ffmpeg` |
+| Linux | Install your distro's `ffmpeg` package (e.g. `sudo pacman -S ffmpeg` / `sudo apt install ffmpeg`) |
 
 ---
 
-# FAQ
+## FAQ
 
-**Q: Do I need the phone app?**
+**Do I need the Android app?**  
+No, KuroMusic Desktop runs completely standalone. If you use [KuroMusic](https://github.com/KiritoAPT2/KuroMusic) on Android, you can pair them in **Settings → Device integration** to keep your library and state synced.
 
-A: Nope, KuroMusic Desktop works on its own. If you do have KuroMusic on your phone, pair them in Settings → Device integration and they keep each other in sync.
+**macOS says KuroMusic cannot be opened because Apple cannot check it for malicious software**  
+The builds are not Apple-notarized. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
 
-**Q: My Mac says KuroMusic can't be opened because it can't check it for malware**
+**Windows SmartScreen warns about an unrecognized app**  
+Select **More info**, then click **Run anyway**.
 
-A: KuroMusic isn't notarized by Apple (that costs money every year). Open System Settings → Privacy & Security, scroll down and press **Open Anyway** next to KuroMusic. You only do this once.
+**The window does not open on Linux**  
+KuroMusic renders through Vulkan, so ensure your GPU Vulkan drivers are installed (`mesa-vulkan-drivers` / `vulkan-radeon` / `vulkan-intel` or the proprietary NVIDIA driver). On Wayland compositors, you can also compare with XWayland using `WAYLAND_DISPLAY= kuromusic`.
 
-**Q: Windows says it protected my PC**
-
-A: Same thing, the app isn't signed with a paid certificate. Press **More info**, then **Run anyway**.
-
-**Q: Covers don't move**
-
-A: Install ffmpeg, see [Animated covers need ffmpeg](#animated-covers-need-ffmpeg). Data saver keeps them still too.
-
-**Q: The window doesn't open on Linux**
-
-A: KuroMusic draws with Vulkan, so your graphics driver needs Vulkan support (`mesa-vulkan-drivers` / `vulkan-radeon` / `vulkan-intel`, or the proprietary NVIDIA driver). If Wayland misbehaves on your compositor, try `WAYLAND_DISPLAY= kuromusic` to compare under XWayland.
-
-**Q: Where's my data?**
-
-A: All on your computer. On Linux it's `~/.local/share/KuroMusic`, and nothing is sent to a server of ours, because there isn't one.
-
-**Q: Can I contribute?**
-
-A: Ofc! See [Contributing](#contributing).
+**Where is my data stored?**  
+Locally on your device (`~/.local/share/KuroMusic` on Linux). No data is sent to any server controlled by us.
 
 ---
 
-## How to build it yourself
+## Building from source
 
-You only need this if you want to change the code or you're on a system without a download (like Linux on ARM).
+### Prerequisites
 
-### What you need
+- Latest stable [Rust](https://rustup.rs) toolchain
+- Around 10 GB of free disk space for Cargo dependencies and build artifacts
+- **macOS:** Xcode Command Line Tools (`xcode-select --install`)
+- **Windows:** [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with **Desktop development with C++**
+- **Linux:** Native system development headers (listed below)
 
-- [Rust](https://rustup.rs), the latest stable
-- About 10 GB free disk space, the first build downloads a lottt
-- Internet for the first build
-- **Mac:** Apple's command line tools (`xcode-select --install`)
-- **Windows:** [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with **Desktop development with C++** ticked
-- **Linux:** the build packages for your distro, see below
-
-### Steps
+### Quick start
 
 ```bash
 git clone https://github.com/KiritoAPT2/KuroMusic-Desktop.git
@@ -120,14 +131,11 @@ cd KuroMusic-Desktop/native
 cargo run --release
 ```
 
-First build takes a while, the next ones are much faster. The app lands in `native/target/release/kuro-native` (`kuro-native.exe` on Windows).
+The compiled executable lands at `native/target/release/kuro-native` (`kuro-native.exe` on Windows).
 
-### Building on Linux
-
-Install the build packages for your distro first.
+### Linux dependencies
 
 **Debian, Ubuntu, Linux Mint, Pop!_OS**
-
 ```bash
 sudo apt update && sudo apt install -y \
   build-essential pkg-config \
@@ -135,8 +143,7 @@ sudo apt update && sudo apt install -y \
   libx11-dev libxcursor-dev libxrandr-dev libxi-dev libvulkan-dev
 ```
 
-**Fedora, Nobara and other RHEL-based distros**
-
+**Fedora, Nobara and RHEL-based distros**
 ```bash
 sudo dnf install -y \
   gcc gcc-c++ make pkgconf-pkg-config \
@@ -144,8 +151,7 @@ sudo dnf install -y \
   libX11-devel libXcursor-devel libXrandr-devel libXi-devel vulkan-loader-devel
 ```
 
-**Arch, EndeavourOS, Manjaro, CachyOS**
-
+**Arch, CachyOS, Manjaro, EndeavourOS**
 ```bash
 sudo pacman -S --needed \
   base-devel pkgconf \
@@ -153,8 +159,7 @@ sudo pacman -S --needed \
   libx11 libxcursor libxrandr libxi vulkan-icd-loader vulkan-headers
 ```
 
-**openSUSE Tumbleweed and Leap**
-
+**openSUSE Tumbleweed & Leap**
 ```bash
 sudo zypper install -y \
   gcc gcc-c++ make pkg-config \
@@ -162,33 +167,24 @@ sudo zypper install -y \
   libX11-devel libXcursor-devel libXrandr-devel libXi-devel vulkan-devel
 ```
 
-Then build it, or let the helper script install the packages, build KuroMusic and add it to your app launcher in one go:
+To install dependencies, compile `--release`, and register the desktop entry & icon into `~/.local` in one command:
 
 ```bash
-cargo build --release --manifest-path native/Cargo.toml   # build only
-./scripts/build-linux.sh --deps --install                 # or everything at once
+./scripts/build-linux.sh --deps --install
 ```
 
-### The YouTube Music sign-in window
+### Optional YouTube Music sign-in helper (`login/`)
 
-Signing in to your own account is optional and off until you ask for it. The window that does the signing in is a **separate binary** (`login/`), because it links a whole web engine and the player should never carry that weight or risk: it is only started while you connect an account, it keeps every cookie in memory (no profile is ever written), and it disappears when it is done.
-
-It needs WebKitGTK's headers, which the build script above already installs on the distros that ship it:
+Signing in to your YouTube Music account uses a standalone helper binary (`login/`) so the main player stays lightweight and never stores browser cookies in your library file. Session credentials live only in your OS keychain (Secret Service on Linux, Credential Manager on Windows, Keychain on macOS).
 
 ```bash
-sudo apt install -y libwebkit2gtk-4.1-dev libgtk-3-dev   # Debian, Ubuntu, Mint
-sudo dnf install -y webkit2gtk4.1-devel gtk3-devel       # Fedora
-```
-
-```bash
+# On Linux (requires WebKitGTK & GTK3 dev packages)
 cargo build --release --manifest-path login/Cargo.toml
 ```
 
-If you skip it, everything else works exactly the same and the account row simply says the window isn't installed. The session itself is kept in your system's keychain (Secret Service on Linux, Credential Manager on Windows, Keychain on macOS), never in your library file, a backup or a paired phone. Windows and macOS still need the same window built on WebView2 and WKWebView, so for now the row there says it isn't available yet.
+### Optional integration keys
 
-### Optional keys
-
-KuroMusic builds fine without these, people then type their own under Settings → Integrations. To bake them in, set them in your terminal before building (or as repository secrets for the GitHub workflow):
+You can provide default API keys at build time (or configure your own directly in **Settings → Integrations**):
 
 ```bash
 export LASTFM_API_KEY=...
@@ -196,89 +192,60 @@ export LASTFM_SECRET=...
 export DISCORD_CLIENT_ID=...
 ```
 
-Never commit your keys.
+Never commit private keys.
 
-### Check your change
+### Running tests
 
 ```bash
 cd native
-cargo check    # does it compile?
-cargo test     # engine, toolkit and layout tests
+cargo check
+cargo test --lib
 ```
-
-Use `cargo run` (a dev build) while you're playing around, it compiles much much faster. Judge smoothness on a `--release` build.
 
 ---
 
 ## Contributing
 
-Want to send a fix? The short version:
+1. Fork the repository and create a focused branch for one fix or feature.
+2. Follow the existing codebase style and comment the *why* where logic is non-obvious.
+3. Verify compilation and tests locally before opening a pull request.
 
-1. Fork, make a short branch, keep one fix or feature per pull request.
-2. Match the code around you. make comment readable lol. says why, not what.
-3. Test it on your system, then open the pull request.
-
-> [!NOTE]
-> AI written code is fine, blind AI slop is not. Read it, run it and understand it before you send it.
-
-Found a bug? Report it on [issues](https://github.com/KiritoAPT2/KuroMusic-Desktop/issues) with your KuroMusic version, your system (macOS, Windows or which Linux distro), and what happened. Running KuroMusic from a terminal prints what went wrong, so paste that too, plus a screenshot if you can.
+Found a bug? Open an issue on [GitHub Issues](https://github.com/KiritoAPT2/KuroMusic-Desktop/issues) with your KuroMusic version, OS/distro, logs, and a screenshot if applicable.
 
 ---
 
 ## Disclaimer
 
-KuroMusic is an independent, unofficial project made for personal and educational use. It is provided as is, without warranty of any kind.
+KuroMusic Desktop is an independent, unofficial open-source project provided for personal and educational use, without warranty of any kind.
 
-- KuroMusic is fully open source and made purely for educational and personal use. That's why we don't sell or monetize it, and we have no plans to. Thanks!
-- We deeply respect the hard work of artists, musicians and content creators. Without them there is no KuroMusic either. Please subscribe to Apple Music or YouTube Premium to support the creators you listen to.
-- It is **not affiliated with, endorsed by, or sponsored by** YouTube, YouTube Music, Google, Apple, Last.fm, ListenBrainz, Discord or any other service it can connect to. All names, logos and brands belong to their respective owners.
-- KuroMusic does not host, store or distribute any music. Everything is fetched from third-party services when you ask for it, and those services can change or stop working at any time.
-- You are responsible for how you use the app, including the terms of service of the accounts and services you connect and the copyright laws where you live.
-
----
-
-## Forking KuroMusic
-
-Forks are welcome, that's what open source is for! Just two asks:
-
-- **Keep the credit.** If you rename it, please keep the credits of this app and of the projects that made KuroMusic possible.
-- **Keep it free.** KuroMusic is not monetized and never will be. Please don't put features behind a paywall. A donation page is fine.
+- KuroMusic Desktop is free and open source under GPL-3.0 and is not monetized.
+- We deeply respect the work of artists, musicians, and creators — please support them through official platforms such as YouTube Premium or Apple Music.
+- This project is **not affiliated with, endorsed by, or sponsored by** YouTube, YouTube Music, Google, Apple, Last.fm, ListenBrainz, Discord, or any third-party service.
+- KuroMusic does not host, store, or distribute copyrighted audio; playback and metadata are fetched directly from third-party services or your own local files.
 
 ---
 
-## These incredible projects helped KuroMusic a lot! check them out too :3
+## Credits & Acknowledgments
 
-- **[KuroMusic](https://github.com/KiritoAPT2/KuroMusic)**, the Android app this one comes from. The design, the transport animations and the Kuro Link protocol all started there.
-- **[Mochy Desktop](https://github.com/ryukeicii/Mochy-Desktop)** by ryukeicii and contributors, the GPL-3.0 native desktop player KuroMusic Desktop was forked from. Thank you for the foundation!
-- **[AutoEq](https://github.com/jaakkopasanen/AutoEq)** ([Web](https://autoeq.app)), the headphone equalizer profiles.
-- **[Inter](https://github.com/rsms/inter)** by [rsms](https://github.com/rsms), the typeface.
-- **[wgpu](https://github.com/gfx-rs/wgpu)**, drawing on Metal, DirectX 12 and Vulkan from one codebase.
-- **[winit](https://github.com/rust-windowing/winit)**, the window and input.
-- **[cosmic-text](https://github.com/pop-os/cosmic-text)**, text shaping and font fallback.
-- **[taffy](https://github.com/DioxusLabs/taffy)**, flexbox and grid layout.
-- **[Symphonia](https://github.com/pdeljanov/Symphonia)** and **[cpal](https://github.com/RustAudio/cpal)**, decoding and playing the audio.
-- **[resvg](https://github.com/linebender/resvg)**, the icons.
-- **[Lindera](https://github.com/lindera/lindera)**, Japanese lyric readings.
-- **[Tokio](https://github.com/tokio-rs/tokio)** and **[reqwest](https://github.com/seanmonstar/reqwest)**, talking to YouTube Music, the lyrics sites and everything else.
-- **[lofty](https://github.com/Serial-ATA/lofty-rs)**, reading tags and artwork from your local files.
-- **[rusqlite](https://github.com/rusqlite/rusqlite)**, reading the phone's library when it syncs.
-- **[mdns-sd](https://github.com/keepsimple1/mdns-sd)** and **[ring](https://github.com/briansmith/ring)**, finding your phone on the wi-fi and pairing with it safely.
+- **[KuroMusic](https://github.com/KiritoAPT2/KuroMusic)** — the Android app inspiring KuroMusic Desktop's Aurora engine, theme customization, and Kuro Link sync.
+- **[Mochy Desktop](https://github.com/ryukeicii/Mochy-Desktop)** by ryukeicii and contributors — the GPL-3.0 native Rust/wgpu desktop player that served as the foundation for this fork.
+- **[AutoEq](https://github.com/jaakkopasanen/AutoEq)** ([Web](https://autoeq.app)) — headphone equalizer profiles.
+- **[Inter](https://github.com/rsms/inter)** by [rsms](https://github.com/rsms) — UI typography.
+- **[wgpu](https://github.com/gfx-rs/wgpu)** — cross-platform GPU rendering (Vulkan / Metal / DX12).
+- **[winit](https://github.com/rust-windowing/winit)** — native windowing and input.
+- **[cosmic-text](https://github.com/pop-os/cosmic-text)** — text shaping and font fallback.
+- **[taffy](https://github.com/DioxusLabs/taffy)** — flexbox and grid layout.
+- **[Symphonia](https://github.com/pdeljanov/Symphonia)** and **[cpal](https://github.com/RustAudio/cpal)** — audio decoding and playback.
+- **[resvg](https://github.com/linebender/resvg)** — SVG icon rasterization.
+- **[Lindera](https://github.com/lindera/lindera)** — Japanese lyric readings.
+- **[Tokio](https://github.com/tokio-rs/tokio)** and **[reqwest](https://github.com/seanmonstar/reqwest)** — async runtime and networking.
+- **[lofty](https://github.com/Serial-ATA/lofty-rs)** — local audio tag and cover art parsing.
+- **[rusqlite](https://github.com/rusqlite/rusqlite)** — database syncing support.
+- **[mdns-sd](https://github.com/keepsimple1/mdns-sd)** and **[ring](https://github.com/briansmith/ring)** — local network discovery and encrypted Kuro Link pairing.
 
----
-
-## Open source APIs KuroMusic talks to!!
-
-These are the open source APIs KuroMusic gets its lyrics from. They r free for everyone because of these good people, so go give them a star!
-
-- **Better Lyrics API** by [Boidushya](https://github.com/boidushya) ([repos](https://github.com/better-lyrics/api))
-- **LyricsPlus** by [Ibra Al Tabian](https://github.com/ibratabian17) ([repos](https://github.com/ibratabian17/LyricsPlus))
-- **SimpMusic Lyrics** by [maxrave-dev](https://github.com/maxrave-dev) ([repos](https://github.com/maxrave-dev/SimpMusic))
-- **LRCLIB** by [tranxuanthang](https://github.com/tranxuanthang) ([repos](https://github.com/tranxuanthang/lrclib) / [Website](https://lrclib.net/))
-- **Unison Lyrics** ([repos](https://github.com/better-lyrics/unison))
-- **lrc.red** ([Web](https://lrc.red)), word timed lyrics for millions of songs, free for everyone
-
----
-
-<div align="center">
-  <sub>star the repo plssss apreciate it!!!!!</sub>
-</div>
+### Lyrics APIs
+- **Better Lyrics API** by [Boidushya](https://github.com/boidushya)
+- **LyricsPlus** by [Ibra Al Tabian](https://github.com/ibratabian17/LyricsPlus)
+- **SimpMusic Lyrics** by [maxrave-dev](https://github.com/maxrave-dev/SimpMusic)
+- **LRCLIB** by [tranxuanthang](https://github.com/tranxuanthang/lrclib)
+- **Unison Lyrics** ([better-lyrics/unison](https://github.com/better-lyrics/unison))
