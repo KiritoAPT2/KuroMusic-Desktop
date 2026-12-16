@@ -1,0 +1,23 @@
+KuroMusic para Windows - Informacion antes de instalar
+=====================================================
+
+1. Que se instala
+   - KuroMusic.exe: el reproductor principal con interfaz GPU.
+   - kuromusic-login.exe: ventana auxiliar de inicio de sesion de YouTube Music
+     (se abre solo al pulsar "Conectar" en Ajustes -> Integraciones y se cierra
+     al terminar; no hace falta abrirlo manualmente).
+
+2. Carpeta de instalacion y datos
+   - Puedes elegir cualquier carpeta donde instalar el programa.
+   - Tu biblioteca, ajustes y sesion se guardan aparte en:
+     %APPDATA%\KuroMusic
+
+3. Requisitos para iniciar sesion en YouTube Music
+   - Requiere Microsoft Edge WebView2 Runtime (ya viene incluido en Windows 10
+     y Windows 11). Si faltara en tu equipo, descargalo desde:
+     https://developer.microsoft.com/en-us/microsoft-edge/webview2/
+
+4. Aviso de Windows SmartScreen
+   - Si el instalador o KuroMusic.exe no estan firmados digitalmente, Windows
+     puede mostrar "Windows protegio tu PC". Pulsa "Mas informacion" y luego
+     "Ejecutar de todas formas".

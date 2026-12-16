@@ -9,19 +9,19 @@
 // the app only ever keeps the resulting session in the operating system's keychain (see
 // session.rs), so a stolen disk holds nothing readable and a copied library carries nothing.
 
-#[cfg(any(target_os = "linux", test))]
+#[cfg(any(target_os = "linux", target_os = "windows", test))]
 use crate::youtube::session::CapturedCookie;
 use crate::youtube::session::YtSession;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 use std::path::PathBuf;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 use std::process::Stdio;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 use std::time::Duration;
 
 // the window gives up by itself after ten minutes, so waiting a little longer than that is
 // enough to learn it failed without ever hanging the settings page
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 const WAIT_LIMIT: Duration = Duration::from_secs(11 * 60);
 
 #[derive(Clone)]
@@ -86,27 +86,29 @@ impl AccountStatus {
 
 // opens the sign-in window and waits for the cookies it comes back with
 //
-// the window speaks gtk and webkit, so for now it only exists on linux. windows and macos
-// need the same trick with webview2 and wkwebview, which can only be built and tried on a
-// machine running them, and until then the row says so plainly instead of failing oddly
-#[cfg(not(target_os = "linux"))]
+// linux speaks gtk and webkit, windows speaks webview2; macos still needs wkwebview
+// before it can join them, and until then the row says so plainly instead of failing oddly
+#[cfg(not(any(target_os = "linux", target_os = "windows")))]
 pub async fn sign_in() -> Result<YtSession, LoginError> {
     Err(LoginError::Unavailable(
         "Signing in to YouTube Music isn't available on this platform yet.".to_string(),
     ))
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 pub async fn sign_in() -> Result<YtSession, LoginError> {
     let path = helper().ok_or_else(|| {
         LoginError::Unavailable("The sign-in window isn't installed next to the app.".to_string())
     })?;
-    let child = tokio::process::Command::new(&path)
-        .stdin(Stdio::null())
+    let mut cmd = tokio::process::Command::new(&path);
+    cmd.stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         // closing the app, or the window never answering, must not leave that process behind
-        .kill_on_drop(true)
+        .kill_on_drop(true);
+    #[cfg(target_os = "windows")]
+    cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
+    let child = cmd
         .spawn()
         .map_err(|error| LoginError::Unavailable(format!("Couldn't open the sign-in window ({error}).")))?;
 
@@ -128,7 +130,7 @@ pub async fn sign_in() -> Result<YtSession, LoginError> {
 
 // the helper normally sits beside the app, and in the crate's own target folder while
 // someone is running the player from a checkout; an env var covers anything unusual
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 fn helper() -> Option<PathBuf> {
     let name = if cfg!(windows) { "kuromusic-login.exe" } else { "kuromusic-login" };
     let mut candidates: Vec<PathBuf> = Vec::new();
@@ -157,7 +159,7 @@ fn helper() -> Option<PathBuf> {
 }
 
 // one json line, nothing else, and only the youtube cookies survive the parse
-#[cfg(any(target_os = "linux", test))]
+#[cfg(any(target_os = "linux", target_os = "windows", test))]
 fn session_from_stdout(stdout: &[u8]) -> Option<YtSession> {
     let text = String::from_utf8_lossy(stdout);
     let line = text.lines().find(|line| line.trim_start().starts_with('{'))?;
