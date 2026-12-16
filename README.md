@@ -18,9 +18,9 @@
 
 ## Screenshots
 
-### Home (`Hero + Aurora` & Floating Mini-Player)
+### Home (`Aurora` & Floating Mini-Player)
 <p align="center">
-  <img src=".github/assets/home.png" alt="KuroMusic Desktop Home with Dynamic Aurora and Hero" width="100%"/>
+  <img src=".github/assets/home.png" alt="KuroMusic Desktop Home with Dynamic Aurora and floating mini-player" width="100%"/>
 </p>
 
 ### Full Player (`Now Playing & Ambient Backdrop`)
