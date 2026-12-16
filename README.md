@@ -194,6 +194,8 @@ cargo test --lib
 2. Follow the existing codebase style and comment the *why* where logic is non-obvious.
 3. Verify compilation and tests locally before opening a pull request.
 
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide, and keep our [Code of Conduct](CODE_OF_CONDUCT.md) in mind. For security issues, follow [SECURITY.md](SECURITY.md) and report them privately instead of opening a public issue.
+
 Found a bug? Open an issue on [GitHub Issues](https://github.com/KiritoAPT2/KuroMusic-Desktop/issues) with your KuroMusic version, OS/distro, logs, and a screenshot if applicable.
 
 ---

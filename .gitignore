@@ -43,3 +43,8 @@ docs/
 !README.md
 # the licence credits and third-party notices have to ship with the code
 !THIRD_PARTY.md
+# community health files
+!SECURITY.md
+!CONTRIBUTING.md
+!CODE_OF_CONDUCT.md
+!.github/**/*.md

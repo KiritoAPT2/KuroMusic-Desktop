@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/KiritoAPT2/KuroMusic-Desktop/security/advisories/new
+    about: Report security issues privately, not as public issues.
+  - name: Telegram
+    url: https://t.me/KiritoAPT2
+    about: Chat with the maintainer and the community.
