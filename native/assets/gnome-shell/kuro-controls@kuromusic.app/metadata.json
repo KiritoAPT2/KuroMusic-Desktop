@@ -1,0 +1,16 @@
+{
+  "uuid": "kuro-controls@kuromusic.app",
+  "name": "KuroMusic Top Bar Controls",
+  "description": "Show KuroMusic playback controls and window toggle directly in the GNOME top bar.",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "version": 1,
+  "url": "https://github.com/KiritoAPT2/KuroMusic-Desktop"
+}

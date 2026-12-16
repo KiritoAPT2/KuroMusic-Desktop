@@ -1,0 +1,122 @@
+// KuroMusic Home Aurora shader, inspired by AuroraBackground.kt: three drifting radial gradients
+// blending primary & secondary theme/cover colors with additive luminosity and scroll parallax.
+uniform float2 resolution;
+uniform float time;
+uniform float scrollNorm;
+uniform float opacity;
+uniform float4 primary;
+uniform float4 secondary;
+
+// 1:1 port of KuroMusic Android AuroraBackground.kt:
+// Three drifting radial gradients (`makeBrush` 5-stop curves) composited with BlendMode.Plus
+// over pure dark background.
+uniform float2 resolution;
+uniform float time;
+uniform float scrollNorm;
+uniform float opacity;
+uniform float4 primary;
+uniform float4 secondary;
+
+// Exact 5-stop makeBrush(p, s, a, radius) from AuroraBackground.kt:
+//   0.00 -> p @ a
+//   0.25 -> s @ a * 0.8
+//   0.50 -> p @ a * 0.6
+//   0.75 -> s @ a * 0.4
+//   1.00 -> transparent
+float4 makeBrush(float2 uv, float aspect, float2 center, float2 radii, float3 p, float3 s, float baseAlpha) {
+    float2 d = (uv - center) / max(radii, float2(0.001));
+    float t = clamp(length(d), 0.0, 1.0);
+    if (t >= 1.0) {
+        return float4(0.0);
+    }
+
+    float3 col;
+    float a;
+    if (t < 0.25) {
+        float k = t / 0.25;
+        col = mix(p, s, k);
+        a = mix(baseAlpha, baseAlpha * 0.80, k);
+    } else if (t < 0.50) {
+        float k = (t - 0.25) / 0.25;
+        col = mix(s, p, k);
+        a = mix(baseAlpha * 0.80, baseAlpha * 0.60, k);
+    } else if (t < 0.75) {
+        float k = (t - 0.50) / 0.25;
+        col = mix(p, s, k);
+        a = mix(baseAlpha * 0.60, baseAlpha * 0.40, k);
+    } else {
+        float k = (t - 0.75) / 0.25;
+        col = s;
+        a = mix(baseAlpha * 0.40, 0.0, k);
+    }
+    return float4(col * a, a);
+}
+
+half4 main(float2 fragCoord) {
+    if (opacity <= 0.001) {
+        return half4(0.0);
+    }
+
+    float2 res = max(resolution, float2(1.0));
+    float2 uv = fragCoord / res;
+    float aspect = res.x / res.y;
+
+    // Ping-pong triangle waves matching durations 10s, 13s, 15s in AuroraBackground.kt
+    float w1 = 1.0 - abs(fract(time / 20.0) * 2.0 - 1.0);
+    float w2 = 1.0 - abs(fract(time / 26.0) * 2.0 - 1.0);
+    float w3 = 1.0 - abs(fract(time / 30.0) * 2.0 - 1.0);
+
+    // Subtle animated drift matching 100dp, -80dp, -50..+50dp relative to viewport
+    float offset1 = w1 * 0.07;
+    float offset2 = w2 * -0.06;
+    float offset3 = -0.035 + w3 * 0.07;
+    float ty = -scrollNorm * 0.5;
+
+    float3 p = primary.rgb;
+    // Keep shadow base near pure #000000 black (with subtle primary tint when secondary is black)
+    // so the top never turns gray/milky over OLED black
+    float3 dark = mix(p * 0.06, secondary.rgb, step(0.02, dot(secondary.rgb, float3(1.0))));
+    // Luminous saturated accent for the right wing without neutral white/gray washout
+    float3 rightAccent = clamp(p * 1.28 + float3(0.04) * p, float3(0.0), float3(1.0));
+
+    // Radii matching AuroraBackground.kt vertically & horizontally across any window aspect
+    float2 baseR = float2(0.80, clamp(0.40 * aspect, 0.36, 0.56));
+
+    float4 topCircle = makeBrush(
+        uv,
+        aspect,
+        float2(0.50 + offset3, -0.25 + offset2 + ty),
+        baseR * 1.80,
+        p,
+        dark,
+        0.40
+    );
+    float4 leftCircle = makeBrush(
+        uv,
+        aspect,
+        float2(-0.20 + offset1, -0.10 + offset2 + ty),
+        baseR * 1.00,
+        p,
+        dark,
+        0.44
+    );
+    float4 rightCircle = makeBrush(
+        uv,
+        aspect,
+        float2(1.10 - offset2, -0.20 + offset1 + ty),
+        baseR * 0.90,
+        dark,
+        rightAccent,
+        0.36
+    );
+
+    // BlendMode.Plus: additive luminosity over pure black
+    float3 sumRgb = (topCircle.rgb + leftCircle.rgb + rightCircle.rgb) * opacity;
+    float sumA = clamp((topCircle.a + leftCircle.a + rightCircle.a) * opacity, 0.0, 1.0);
+
+    // Subtle film dithering to eliminate dark-mode gradient banding
+    float grain = fract(sin(dot(fragCoord, float2(12.9898, 78.233))) * 43758.5453);
+    sumRgb = max(sumRgb + (grain - 0.5) / 255.0 * step(0.002, sumA), float3(0.0));
+
+    return half4(half3(clamp(sumRgb, float3(0.0), float3(1.0))), sumA);
+}
