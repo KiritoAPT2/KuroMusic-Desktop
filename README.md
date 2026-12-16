@@ -7,21 +7,7 @@
   <p><strong>Native GPU-rendered desktop music player crafted in Rust, matching <a href="https://github.com/KiritoAPT2/KuroMusic">KuroMusic for Android</a>.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/KiritoAPT2/KuroMusic-Desktop/releases">
-    <img src="https://shieldcn.dev/github/downloads/KiritoAPT2/KuroMusic-Desktop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=fab387" alt="Downloads">
-  </a>
-  <a href="https://github.com/KiritoAPT2/KuroMusic-Desktop/stargazers">
-    <img src="https://shieldcn.dev/github/stars/KiritoAPT2/KuroMusic-Desktop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=f9e2af" alt="Stars">
-  </a>
-  <a href="https://github.com/KiritoAPT2/KuroMusic-Desktop/releases/latest">
-    <img src="https://shieldcn.dev/github/release/KiritoAPT2/KuroMusic-Desktop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=cba6f7" alt="Release">
-  </a>
-  <a href="#installation">
-    <img src="https://shieldcn.dev/badge/Desktop-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=94e2d5" alt="macOS, Windows and Linux">
-  </a>
-  <a href="https://github.com/KiritoAPT2/KuroMusic">
-    <img src="https://shieldcn.dev/badge/Android-Get%20the%20app-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logo=android&logoColor=a6e3a1" alt="KuroMusic for Android">
-  </a>
+  <a href="https://github.com/KiritoAPT2/KuroMusic-Desktop/releases"><img src="https://img.shields.io/github/downloads/KiritoAPT2/KuroMusic-Desktop/total?style=for-the-badge&label=Downloads&labelColor=000000&color=9333ea&logo=github&logoColor=ffffff" alt="Downloads"/></a> <a href="https://github.com/KiritoAPT2/KuroMusic-Desktop/stargazers"><img src="https://img.shields.io/github/stars/KiritoAPT2/KuroMusic-Desktop?style=for-the-badge&label=Stars&labelColor=000000&color=7c3aed&logo=github&logoColor=ffffff" alt="Stars"/></a> <a href="https://github.com/KiritoAPT2/KuroMusic-Desktop/releases/latest"><img src="https://img.shields.io/github/v/release/KiritoAPT2/KuroMusic-Desktop?style=for-the-badge&label=Release&labelColor=000000&color=9333ea&logo=semanticrelease&logoColor=ffffff" alt="Release"/></a> <a href="#installation"><img src="https://img.shields.io/badge/Desktop-Windows%20%C2%B7%20Linux-9333ea?style=for-the-badge&labelColor=000000&logo=linux&logoColor=ffffff" alt="Windows and Linux"/></a> <a href="https://github.com/KiritoAPT2/KuroMusic"><img src="https://img.shields.io/badge/Android-Get%20the%20app-7c3aed?style=for-the-badge&labelColor=000000&logo=android&logoColor=ffffff" alt="KuroMusic for Android"/></a>
 </p>
 </div>
 
@@ -65,19 +51,17 @@
 2. Download the installer or package matching your OS from the table below.
 3. Install and launch **KuroMusic**.
 
-| Operating System | Package / Installer |
-|---|---|
-| **Windows 10 / 11 (x64)** | `KuroMusic-<version>-win64.exe` or `KuroMusic-<version>-windows-x64.zip` |
-| **Windows (32-bit)** | `KuroMusic-<version>-win32.exe` or `KuroMusic-<version>-windows-x86.zip` |
-| **macOS (Apple Silicon)** | `KuroMusic-<version>-arm64.dmg` |
-| **macOS (Intel / Universal)** | `KuroMusic-<version>-x86_64.dmg` or `KuroMusic-<version>-universal.dmg` |
-| **Debian, Ubuntu, Mint, Pop!_OS** | `kuromusic_<version>_amd64.deb` |
-| **Fedora, Nobara** | `kuromusic-<version>-1.x86_64.rpm` |
-| **Arch, CachyOS, Manjaro, EndeavourOS** | `kuromusic-<version>-1-x86_64.pkg.tar.zst` |
-| **Other Linux (x64)** | `KuroMusic-<version>-linux-x64.tar.gz` |
-| **Linux (ARM64)** | Build from source — see [Building from source](#building-from-source) |
+| Operating System | Package / Installer | Status |
+|---|---|---|
+| **Windows 10 / 11 (x64)** | `KuroMusic-Setup.exe` / `KuroMusic-<version>-win64.exe` / `.zip` | Tested |
+| **Debian, Ubuntu, Mint, Pop!_OS** | `kuromusic_<version>_amd64.deb` | Tested |
+| **Fedora, Nobara** | `kuromusic-<version>-1.x86_64.rpm` | Tested |
+| **Arch, CachyOS, Manjaro, EndeavourOS** | `kuromusic-<version>-1-x86_64.pkg.tar.zst` | Tested |
+| **Other Linux (x64)** | `KuroMusic-<version>-linux-x64.tar.gz` | Tested |
+| **Linux (ARM64)** | Build from source — see [Building from source](#building-from-source) | Community |
+| **macOS (Apple Silicon / Intel)** | `KuroMusic-<version>-*.dmg` (untested — no Mac hardware to verify) | Untested |
 
-On macOS, open the `.dmg` and drag **KuroMusic** into Applications. On Linux, install `.deb`, `.rpm`, or `.pkg.tar.zst` with your package manager (or extract `.tar.gz` into `~/.local/bin`).
+On Windows, run `KuroMusic-Setup.exe` (includes both `KuroMusic.exe` and `kuromusic-login.exe` via Edge WebView2). On Linux, install `.deb`, `.rpm`, or `.pkg.tar.zst` with your package manager (or extract `.tar.gz` into `~/.local/bin`). On macOS, builds are provided without local verification.
 
 > [!TIP]
 > Only download KuroMusic Desktop directly from this repository's official releases page.
