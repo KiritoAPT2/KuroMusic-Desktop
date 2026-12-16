@@ -26,7 +26,7 @@ const SWIPE_QUIET_SECS: f32 = 0.28;
 const SWIPE_COOLDOWN_SECS: f32 = 0.45;
 
 // vertical Y offset on desktop when Aurora is active: lowers the full-size hero cleanly so the top Aurora fades into pure black above it
-const AURORA_COVER_TOP: f32 = 92.0;
+const AURORA_COVER_TOP: f32 = 104.0;
 
 // the gacha pointer's coral
 const POINTER_CORAL: Color = Color::hex(0xf0908d);
@@ -267,7 +267,7 @@ impl Hero {
     }
 
     pub fn height_for(viewport_h: f32, aurora: bool) -> f32 {
-        let base = (viewport_h * 0.76).clamp(490.0, 760.0);
+        let base = (viewport_h * 0.84).clamp(540.0, 820.0);
         if aurora && !crate::system::MOBILE {
             base + AURORA_COVER_TOP
         } else {
@@ -547,7 +547,7 @@ impl Hero {
                 }
                 let media_rect = Rect::new(rect.x, rect.y + cover_top, rect.w, (rect.h - cover_top).max(1.0));
                 if cover_top > 0.5 {
-                    let fade_h = 64.0;
+                    let fade_h = 32.0;
                     painter.scene.push_layer(
                         Layer::new(media_rect).mask(
                             Mask::linear((media_rect.x, media_rect.y), (media_rect.x, media_rect.y + fade_h), 0.0, 1.0).eased(),
@@ -859,7 +859,7 @@ fn paint_cover(p: &mut Painter<'_>, rect: Rect, (sharp, haze): (Option<ImageId>,
     // ramps are meant on the hero itself, so they're carried back through the move to stay put on screen
     let local = |(x, y): (f32, f32)| (cx + (x - drift_x - cx) / zoom, cy + (y - cy) / zoom);
     let wipe = wipe.map(|(a, b)| (local(a), local(b)));
-    let fit = cover_fit(rect, ART_W / ART_H, 0.5);
+    let fit = cover_fit(rect, ART_W / ART_H, 0.0);
     p.scene.image_ramped(sharp, fit, 1.0, [wipe, None]);
     if let Some(haze) = haze {
         let edge = (local((rect.x, rect.bottom() - rect.h * 0.44)), local((rect.x, rect.bottom())));

@@ -7,8 +7,8 @@ use super::shelves::{self, Frame};
 use super::Covers;
 use crate::backend::LOCAL_LIKED_ID;
 use crate::gfx::{Backdrop, Color, Edge, Fill, Rect, RuntimeShader, Scene};
-use crate::theme::{bold, font, SURFACE, TEXT, TEXT_SECONDARY, PLAY_BG, PLAY_INK};
-use crate::ui::{col, div, icon, id, row, text, El, Ui};
+use crate::theme::{bold, font, PLAY_BG, PLAY_INK, SURFACE, TEXT, TEXT_SECONDARY};
+use crate::ui::{col, div, id, row, text, El, Ui};
 use crate::widgets::bounce;
 use kuro_core::library::{LibrarySnapshot, PlaylistSummary};
 use kuro_core::recommend::RowKind;
@@ -153,8 +153,10 @@ impl Home {
             return;
         }
         let Some(look) = aurora else { return };
-        let max_scroll = (Hero::height_for(area.h, true) * 1.4).max(520.0);
-        let opacity = (1.0 - look.scroll_y / max_scroll).clamp(0.0, 1.0);
+        let max_scroll = (Hero::height_for(area.h, true) * 0.95).max(460.0);
+        let p = (look.scroll_y / max_scroll).clamp(0.0, 1.0);
+        let u = ((p - 0.15) / (0.85 - 0.15)).clamp(0.0, 1.0);
+        let opacity = 1.0 - (u * u * (3.0 - 2.0 * u));
         paint_aurora(scene, area, look, opacity);
     }
 
@@ -204,7 +206,7 @@ impl Home {
                     )
                 } else {
                     let h = frame.top + 56.0;
-                    (aurora_header(frame, h), h, col())
+                    (aurora_header(frame, h, scroll_y), h, col())
                 };
                 // only build shelves overlapping the viewport plus a generous overscan, replacing far ones with exact-height spacers
                 let vis_top = scroll_y - 360.0;
@@ -292,16 +294,27 @@ pub(crate) fn paint_aurora(scene: &mut Scene, area: Rect, look: &AuroraLook, opa
     }
 }
 
-fn aurora_header<'a>(frame: &Frame, height: f32) -> El<'a> {
+fn aurora_header<'a>(frame: &Frame, height: f32, scroll_y: f32) -> El<'a> {
+    let t = (scroll_y / 72.0).clamp(0.0, 1.0);
+    let alpha = 0.78 * (1.0 - t);
+    let top = if crate::system::MOBILE {
+        frame.top + 4.0
+    } else if cfg!(target_os = "macos") {
+        frame.top + 8.0
+    } else {
+        18.0
+    };
     row()
         .w_full()
         .h(height)
         .no_shrink()
-        .align_center()
-        .gap(12.0)
-        .pad(frame.top + 4.0, frame.gutter, 8.0, frame.content_x)
-        .child(icon("kuro", 24.0, TEXT))
-        .child(text("KuroMusic", bold(24.0, TEXT).lines(1)))
+        .justify_center()
+        .align_start()
+        .pad(top, frame.gutter, 8.0, frame.gutter)
+        .opacity(alpha)
+        .scale(1.0 - t * 0.06)
+        .offset(0.0, -t * 14.0)
+        .child(text("KuroMusic", bold(20.0, Color::WHITE.with_alpha(0.88)).tracking(-0.01).lines(1)))
 }
 
 // a shelf's shape in plain blocks while the real one is on its way

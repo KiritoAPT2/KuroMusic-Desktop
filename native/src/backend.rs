@@ -493,9 +493,8 @@ impl Backend {
                     let _ = link_outgoing.send(LinkReply::State(link.state().await));
                     wake();
 
-                    // the account saved in the keychain comes back before anything browses,
-                    // and youtube is asked once whether the cookies still work: a refusal
-                    // wipes them and the app stays a guest until the listener reconnects
+                    // restore the saved session before any Request::Home runs, then verify with YouTube in the background
+                    innertube.restore_session().await;
                     {
                         let tube = innertube.clone();
                         let out = outgoing.clone();
@@ -1298,7 +1297,13 @@ impl Backend {
                                     // in its own task, so everything else keeps being answered meanwhile
                                     let news = match kuro_core::youtube::login::sign_in().await {
                                         Ok(session) => match innertube.sign_in(session).await {
-                                            Ok(()) => YoutubeNews::Status(innertube.refresh_identity().await),
+                                            Ok(()) => {
+                                                let status = innertube.refresh_identity().await;
+                                                if outgoing.send(Reply::Home(innertube.home(None).await)).is_ok() {
+                                                    wake();
+                                                }
+                                                YoutubeNews::Status(status)
+                                            }
                                             Err(error) => YoutubeNews::Failed(error),
                                         },
                                         Err(kuro_core::youtube::login::LoginError::Cancelled) => YoutubeNews::Cancelled,
@@ -1308,6 +1313,9 @@ impl Backend {
                                 }
                                 Request::YtSignOut => {
                                     innertube.sign_out().await;
+                                    if outgoing.send(Reply::Home(innertube.home(None).await)).is_ok() {
+                                        wake();
+                                    }
                                     Some(Reply::Youtube(YoutubeNews::Status(innertube.status().await)))
                                 }
                                 Request::McpRestart => {

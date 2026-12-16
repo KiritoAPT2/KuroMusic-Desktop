@@ -665,6 +665,8 @@ pub(crate) const ES: &[(&str, &str)] = &[
     ("Permissions", "Permisos"),
     ("Onboarding", "Bienvenida"),
     ("First-user onboarding", "Bienvenida de primer uso"),
+    ("No experimental features right now.", "No hay funciones experimentales por ahora."),
+    ("Frees cover memory when minimized", "Libera memoria de portadas al minimizar"),
     ("KuroMusic failed to start", "KuroMusic no pudo iniciarse"),
     ("welcome to KuroMusic", "bienvenido a KuroMusic"),
     ("swipe to continue", "desliza para continuar"),

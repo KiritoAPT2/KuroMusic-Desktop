@@ -22,7 +22,7 @@ pub(super) fn corner_nav(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text
         .align_center()
         .gap(8.0)
         .pad(6.0, 0.0, 0.0, 0.0)
-        .child(row().id(logo).size(34.0, 32.0).center().scale(logo_scale).child(icon("kuro", 26.0, Color::WHITE.with_alpha(0.94))))
+        .child(row().id(logo).size(34.0, 32.0).center().scale(logo_scale).child(icon("kuroNote", 24.0, Color::WHITE.with_alpha(0.94))))
         .child(
             row()
                 .id(toggle)

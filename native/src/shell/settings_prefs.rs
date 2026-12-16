@@ -151,7 +151,7 @@ pub(crate) const SEARCH_INDEX: &[SearchEntry] = &[
     SearchEntry { title: "Device integration", keywords: "phone pair remote sync", cat: Category::Devices, sub: None },
     SearchEntry { title: "Local music folders", keywords: "flac mp3 m4a local", cat: Category::Local, sub: None },
     SearchEntry { title: "Use my source order", keywords: "lyrics provider order priority custom sort override", cat: Category::Advanced, sub: None },
-    SearchEntry { title: "First-user onboarding", keywords: "welcome setup intro wizard", cat: Category::Experimental, sub: None },
+    SearchEntry { title: "First-user onboarding", keywords: "welcome setup intro wizard", cat: Category::Behavior, sub: None },
 ];
 
 #[derive(Clone, Copy)]
@@ -460,8 +460,8 @@ pub(crate) fn hide_rail_enabled(s: &AppSettings) -> bool {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub(crate) enum HomeStyle {
-    #[default]
     HeroAurora,
+    #[default]
     Aurora,
     CoverWash,
 }
@@ -478,7 +478,7 @@ impl HomeStyle {
     }
 
     pub(crate) fn from_key(key: &str) -> Self {
-        Self::ALL.into_iter().find(|s| s.key() == key).unwrap_or(Self::HeroAurora)
+        Self::ALL.into_iter().find(|s| s.key() == key).unwrap_or(Self::Aurora)
     }
 
     pub(crate) fn label(self) -> &'static str {
@@ -491,7 +491,7 @@ impl HomeStyle {
 }
 
 pub(crate) fn home_style(s: &AppSettings) -> HomeStyle {
-    HomeStyle::from_key(pref_str(s, &["appearance", "homeStyle"], "hero_aurora"))
+    HomeStyle::from_key(pref_str(s, &["appearance", "homeStyle"], "aurora"))
 }
 
 pub(crate) fn kuro_theme(s: &AppSettings) -> KuroTheme {
@@ -558,7 +558,7 @@ mod tests {
         assert!(search_matches("equalizer").iter().any(|e| e.cat == Category::AudioLab));
         assert!(search_matches("phone").iter().any(|e| e.cat == Category::Devices));
         assert!(search_matches("bloom").iter().any(|e| e.cat == Category::NowPlaying));
-        assert!(search_matches("onboarding").iter().any(|e| e.cat == Category::Experimental));
+        assert!(search_matches("onboarding").iter().any(|e| e.cat == Category::Behavior));
         assert!(search_matches("descriptions").is_empty());
         assert!(search_matches("한글").iter().any(|e| e.cat == Category::NowPlaying));
     }
@@ -600,17 +600,17 @@ mod tests {
     #[test]
     fn appearance_aurora_and_theme_prefs_round_trip() {
         let mut s = AppSettings::default();
-        assert_eq!(home_style(&s), HomeStyle::HeroAurora);
+        assert_eq!(home_style(&s), HomeStyle::Aurora);
         assert_eq!(kuro_theme(&s), KuroTheme::Neon);
         assert!(dynamic_aurora_enabled(&s));
         assert!(custom_single_color(&s));
 
-        set_pref(&mut s, &["appearance", "homeStyle"], json!("aurora"));
+        set_pref(&mut s, &["appearance", "homeStyle"], json!("hero_aurora"));
         set_pref(&mut s, &["appearance", "kuroTheme"], json!("electric_cyan"));
         set_pref(&mut s, &["appearance", "dynamicAurora"], json!(false));
         set_custom_color(&mut s, "customPrimaryColor", Color::hex(0xff2a85));
 
-        assert_eq!(home_style(&s), HomeStyle::Aurora);
+        assert_eq!(home_style(&s), HomeStyle::HeroAurora);
         assert_eq!(kuro_theme(&s), KuroTheme::ElectricCyan);
         assert!(!dynamic_aurora_enabled(&s));
         let cp = custom_primary_color(&s);

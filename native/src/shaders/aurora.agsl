@@ -61,25 +61,23 @@ half4 main(float2 fragCoord) {
     float2 uv = fragCoord / res;
     float aspect = res.x / res.y;
 
-    // Ping-pong triangle waves matching durations 10s, 13s, 15s in AuroraBackground.kt
-    float w1 = 1.0 - abs(fract(time / 20.0) * 2.0 - 1.0);
-    float w2 = 1.0 - abs(fract(time / 26.0) * 2.0 - 1.0);
-    float w3 = 1.0 - abs(fract(time / 30.0) * 2.0 - 1.0);
+    // Ping-pong triangle waves with livelier drift so the Aurora movement is clearly noticeable
+    float w1 = 1.0 - abs(fract(time / 12.0) * 2.0 - 1.0);
+    float w2 = 1.0 - abs(fract(time / 15.0) * 2.0 - 1.0);
+    float w3 = 1.0 - abs(fract(time / 18.0) * 2.0 - 1.0);
 
-    // Subtle animated drift matching 100dp, -80dp, -50..+50dp relative to viewport
-    float offset1 = w1 * 0.07;
-    float offset2 = w2 * -0.06;
-    float offset3 = -0.035 + w3 * 0.07;
+    float offset1 = w1 * 0.14;
+    float offset2 = w2 * -0.12;
+    float offset3 = -0.07 + w3 * 0.14;
     float ty = -scrollNorm * 0.5;
 
     float3 p = primary.rgb;
-    // Keep shadow base near pure #000000 black (with subtle primary tint when secondary is black)
-    // so the top never turns gray/milky over OLED black
-    float3 dark = mix(p * 0.06, secondary.rgb, step(0.02, dot(secondary.rgb, float3(1.0))));
-    // Luminous saturated accent for the right wing without neutral white/gray washout
-    float3 rightAccent = clamp(p * 1.28 + float3(0.04) * p, float3(0.0), float3(1.0));
+    // Pure AMOLED black (#000000) secondary base so the waves stand out cleanly with zero gray washout
+    float3 dark = mix(p * 0.05, secondary.rgb, step(0.02, dot(secondary.rgb, float3(1.0))));
+    // Luminous saturated accent without neutral white/gray washout
+    float3 rightAccent = clamp(p * 1.38 + float3(0.03) * p, float3(0.0), float3(1.0));
 
-    // Radii matching AuroraBackground.kt vertically & horizontally across any window aspect
+    // Original AuroraBackground.kt radii across any window aspect
     float2 baseR = float2(0.80, clamp(0.40 * aspect, 0.36, 0.56));
 
     float4 topCircle = makeBrush(
@@ -89,7 +87,7 @@ half4 main(float2 fragCoord) {
         baseR * 1.80,
         p,
         dark,
-        0.40
+        0.48
     );
     float4 leftCircle = makeBrush(
         uv,
@@ -98,7 +96,7 @@ half4 main(float2 fragCoord) {
         baseR * 1.00,
         p,
         dark,
-        0.44
+        0.52
     );
     float4 rightCircle = makeBrush(
         uv,
@@ -107,7 +105,7 @@ half4 main(float2 fragCoord) {
         baseR * 0.90,
         dark,
         rightAccent,
-        0.36
+        0.44
     );
 
     // BlendMode.Plus: additive luminosity over pure black

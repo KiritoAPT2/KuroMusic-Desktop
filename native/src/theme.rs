@@ -168,10 +168,10 @@ pub fn ink_for(c: Color) -> Color {
 /// Boosts muted cover colors in HSV so Dynamic Aurora glows stay vivid over pure #000000.
 pub fn boost_dynamic_color(c: Color) -> (Color, Color) {
     let (h, mut s, mut v) = rgb_to_hsv(c);
-    if s > 0.08 {
-        s = s.clamp(0.76, 0.96);
+    if s > 0.06 {
+        s = s.clamp(0.95, 1.0);
     }
-    v = v.clamp(0.80, 0.98);
+    v = v.clamp(0.92, 1.0);
     let primary = hsv_to_rgb(h, s, v);
     let secondary = hsv_to_rgb((h + 32.0) % 360.0, s, v);
     (primary, secondary)

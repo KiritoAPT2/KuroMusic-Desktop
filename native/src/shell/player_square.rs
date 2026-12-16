@@ -3,7 +3,7 @@
 use super::cover_fade;
 use super::player::{seek_line, time_row, transport_row, Stage, LYRICS_FROM};
 use super::Shell;
-use crate::gfx::{Align, Color, Fill, Rect, Scene, TextSystem};
+use crate::gfx::{Align, Color, Rect, Scene, TextSystem};
 use crate::theme::{bold, font, SURFACE, TEXT};
 use crate::ui::{col, id, sub, text, El, Ui};
 use crate::widgets::{bounce, hover};
@@ -61,20 +61,6 @@ pub(super) fn draw(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_syste
     let still = cover_fade::cover(ui, id("fp-cover"), url, anim, |u| shell.images.get(&shell.backend, u, side, side, s));
     let live = shell.yt_video_image.or(shell.canvas_image);
     let live_fade = ui.flag(sub(id("fp-canvas-fade"), song), live.is_some(), if anim { 0.45 } else { 0.0 });
-
-    // soft aurora kiss at the top edge of the cover card
-    let aurora_h = (side * 0.18).clamp(28.0, 64.0);
-    scene.fill(
-        Rect::new(rect.x - 20.0, rect.y - aurora_h, rect.w + 40.0, aurora_h + 4.0),
-        RADIUS,
-        Fill::Radial {
-            center: (rect.x + rect.w * 0.5, rect.y),
-            radius: (rect.w * 0.7, aurora_h),
-            inner: shell.accent_color().with_alpha(0.35),
-            outer: Color::TRANSPARENT,
-            eased: true,
-        },
-    );
 
     scene.soft(rect.translate(0.0, 18.0), RADIUS, 44.0, Color::BLACK.with_alpha(0.45));
     if still.gap() > 0.001 && live_fade < 0.999 {

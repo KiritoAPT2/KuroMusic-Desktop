@@ -2,7 +2,8 @@
 
 use super::profiles::{id_card, load_avatar_file, IdCardProps};
 use super::settings_prefs::{
-    animations_enabled, ensure_profile_card_meta, profile_avatar_path, profile_joined_label, profile_name, set_pref,
+    animations_enabled, background_restriction_enabled, ensure_profile_card_meta,
+    profile_avatar_path, profile_joined_label, profile_name, set_pref,
 };
 use super::Shell;
 use crate::gfx::{Color, Gpu, ImageId, Rect, Renderer, Scene, TextSystem};
@@ -1404,6 +1405,41 @@ fn draw_welcome(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: 
         .child(icon("kuro", 22.0, Color::WHITE.with_alpha(0.55)))
         .child(text("welcome to KuroMusic", font(13.0, Color::WHITE.with_alpha(0.55))));
 
+    let bg_id = id("ob-welcome-bg-restrict");
+    let bg_on = background_restriction_enabled(&shell.settings);
+    if ui.clicked(bg_id) {
+        set_pref(&mut shell.settings, &["behavior", "backgroundRestriction"], json!(!bg_on));
+        shell.backend.update_settings(shell.settings.clone());
+    }
+    let bg_hover = hover(ui, bg_id);
+    let bg_pill = row()
+        .id(bg_id)
+        .w(432.0)
+        .min_h(52.0)
+        .px(16.0)
+        .py(10.0)
+        .gap(14.0)
+        .radius(16.0)
+        .align_center()
+        .bg(Color::rgba(
+            18.0 / 255.0 + 0.03 * bg_hover,
+            18.0 / 255.0 + 0.03 * bg_hover,
+            24.0 / 255.0 + 0.03 * bg_hover,
+            1.0,
+        ))
+        .stroke(1.0, Color::WHITE.with_alpha(0.08))
+        .child(
+            col()
+                .grow(1.0)
+                .min_w(0.0)
+                .gap(2.0)
+                .child(text("Background restriction", bold(13.5, TEXT)))
+                .child(text("Frees cover memory when minimized", font(11.5, TEXT_SECONDARY))),
+        )
+        .child(toggle_switch(ui, bg_id, bg_on))
+        .opacity(card_a)
+        .offset(-swipe * 20.0, card_y);
+
     let left_col = col()
         .w(panel_base_x)
         .h_full()
@@ -1413,9 +1449,10 @@ fn draw_welcome(shell: &mut Shell, ui: &mut Ui, scene: &mut Scene, text_system: 
             col()
                 .grow(1.0)
                 .justify_center()
-                .gap(28.0)
+                .gap(24.0)
                 .child(text(crate::i18n::tr(format!("Welcome {display_name}").into()), bold(38.0, TEXT).tracking(-0.03)).opacity(w_a).offset(-swipe * 18.0, w_y))
                 .child(profile_card)
+                .child(bg_pill)
                 .child(
                     text("swipe to continue", bold(16.0, Color::WHITE.with_alpha(pulse_hint)))
                         .opacity(hint_a)

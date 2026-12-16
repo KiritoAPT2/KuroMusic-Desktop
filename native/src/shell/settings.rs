@@ -1524,10 +1524,28 @@ fn render_behavior<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool) -> El<'
     #[cfg(any(target_os = "linux", windows))]
     let group = tray_rows(shell, ui, dirty, group);
 
+    if ui.clicked(id("bh-onboarding")) {
+        shell.settings_ui.close(&shell.backend);
+        shell.launch_onboarding();
+    }
+    let onboarding_row = row()
+        .w_full()
+        .min_h(56.0)
+        .px(14.0)
+        .py(10.0)
+        .gap(13.0)
+        .radius(20.0)
+        .align_center()
+        .child(light_badge("kuro"))
+        .child(text("First-user onboarding", bold(14.0, TEXT)).grow(1.0).min_w(0.0))
+        .child(action_pill(ui, id("bh-onboarding"), "Launch", false, true));
+
     col()
         .w_full()
         .child(page_title("App behaviour"))
         .child(group)
+        .child(section_title("Onboarding"))
+        .child(card_group().child(onboarding_row))
 }
 
 // keep playing in the tray, and the gnome top bar buttons when gnome is the desktop
@@ -2169,13 +2187,8 @@ fn render_advanced<'a>(shell: &mut Shell, ui: &mut Ui, dirty: &mut bool, reset_d
 
 // experimental
 
-fn render_experimental<'a>(shell: &mut Shell, ui: &mut Ui) -> El<'a> {
-    if ui.clicked(id("exp-onboarding")) {
-        shell.settings_ui.close(&shell.backend);
-        shell.launch_onboarding();
-    }
-
-    let row_el = row()
+fn render_experimental<'a>(_shell: &mut Shell, _ui: &mut Ui) -> El<'a> {
+    let empty_row = row()
         .w_full()
         .min_h(56.0)
         .px(14.0)
@@ -2183,13 +2196,10 @@ fn render_experimental<'a>(shell: &mut Shell, ui: &mut Ui) -> El<'a> {
         .gap(13.0)
         .radius(20.0)
         .align_center()
-        .child(light_badge("kuro"))
-        .child(text("First-user onboarding", bold(14.0, TEXT)).grow(1.0).min_w(0.0))
-        .child(action_pill(ui, id("exp-onboarding"), "Launch", false, true));
+        .child(text("No experimental features right now.", font(14.0, TEXT_SECONDARY)));
 
     col()
         .w_full()
         .child(page_title("Experimental"))
-        .child(section_title("Onboarding"))
-        .child(card_group().child(row_el))
+        .child(card_group().child(empty_row))
 }
