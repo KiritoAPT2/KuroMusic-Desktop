@@ -125,7 +125,13 @@ impl InnerTube {
     }
 
     pub async fn sign_in(&self, session: crate::youtube::session::YtSession) -> Result<(), String> {
-        session.save()?;
+        // writing to the keychain talks to the desktop's secret service, and that call blocks
+        // the thread it runs on until dbus answers: on a runtime worker it would stall the
+        // rest of the app, and nesting a runtime inside it aborts the whole process
+        let to_save = session.clone();
+        tokio::task::spawn_blocking(move || to_save.save())
+            .await
+            .map_err(|error| format!("The session couldn't be saved ({error})."))??;
         *self.session_expired.write().await = false;
         *self.session.write().await = Some(session);
         // the guest visitor id no longer matches the account, and carrying it over would
@@ -138,7 +144,8 @@ impl InnerTube {
     pub async fn sign_out(&self) {
         *self.session_expired.write().await = false;
         if let Some(session) = self.session.write().await.take() {
-            session.clear();
+            // same blocking keychain call as above, so it stays off the runtime worker
+            let _ = tokio::task::spawn_blocking(move || session.clear()).await;
         }
         self.reset_visitor_data().await;
         self.own_visitor_ids.write().await.clear();
@@ -2332,5 +2339,39 @@ mod tests {
         }
         let answer = first_bytes.send().await.expect("the song's first bytes");
         assert_eq!(answer.status().as_u16(), 206);
+    }
+
+    // connecting an account, on a runtime shaped like the app's (two workers, a blocking pool):
+    // saving touches the keychain in the middle of async code, and that is exactly where a
+    // nested runtime used to abort the whole process
+    //
+    // it needs a working keychain and a network, so it only runs when asked for, and it refuses
+    // to touch a real account that is already saved
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    #[ignore = "needs a keychain and a network; run it by hand"]
+    async fn connecting_an_account_does_not_abort() {
+        use crate::youtube::session::{CapturedCookie, YtSession};
+
+        if YtSession::load().is_some() {
+            eprintln!("an account is already saved, leaving it alone");
+            return;
+        }
+        let innertube = InnerTube::new();
+        let cookies = [CapturedCookie {
+            name: "SAPISID".to_string(),
+            value: "not-a-real-cookie".to_string(),
+            domain: ".youtube.com".to_string(),
+            expires: None,
+        }];
+        let session = YtSession::from_capture(&cookies, 0, None).expect("a session");
+        innertube.sign_in(session).await.expect("the session is kept");
+        assert!(innertube.session().await.is_some());
+        // youtube answers 401 to a fake cookie, which drops back to guest browsing instead of panicking
+        let status = innertube.refresh_identity().await;
+        eprintln!("saved in the keychain: {}", status.where_.is_keychain());
+        // whatever youtube answered, the row and the session behind it have to agree
+        assert_eq!(status.signed_in, innertube.session().await.is_some());
+        innertube.sign_out().await;
+        assert!(innertube.session().await.is_none());
     }
 }

@@ -1293,23 +1293,16 @@ impl Backend {
                                     if outgoing.send(Reply::Youtube(YoutubeNews::SigningIn)).is_ok() {
                                         wake();
                                     }
-                                    // the sign-in window is a whole other process and stays open until the listener
-                                    // is done, so waiting for it happens on a blocking thread and the rest of the app
-                                    // keeps answering meanwhile
-                                    let signed = tokio::task::spawn_blocking(|| {
-                                        tokio::runtime::Handle::current().block_on(kuro_core::youtube::login::sign_in())
-                                    })
-                                    .await;
-                                    let news = match signed {
-                                        Ok(Ok(session)) => match innertube.sign_in(session).await {
+                                    // the sign-in window is a whole other process and stays open until the
+                                    // listener is done, but waiting for it is async: this handler already runs
+                                    // in its own task, so everything else keeps being answered meanwhile
+                                    let news = match kuro_core::youtube::login::sign_in().await {
+                                        Ok(session) => match innertube.sign_in(session).await {
                                             Ok(()) => YoutubeNews::Status(innertube.refresh_identity().await),
                                             Err(error) => YoutubeNews::Failed(error),
                                         },
-                                        Ok(Err(error)) => match error {
-                                            kuro_core::youtube::login::LoginError::Cancelled => YoutubeNews::Cancelled,
-                                            other => YoutubeNews::Failed(other.message()),
-                                        },
-                                        Err(error) => YoutubeNews::Failed(format!("The sign-in window couldn't be waited on ({error}).")),
+                                        Err(kuro_core::youtube::login::LoginError::Cancelled) => YoutubeNews::Cancelled,
+                                        Err(other) => YoutubeNews::Failed(other.message()),
                                     };
                                     Some(Reply::Youtube(news))
                                 }
