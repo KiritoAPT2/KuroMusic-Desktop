@@ -733,7 +733,6 @@ pub(crate) const ES: &[(&str, &str)] = &[
     ("Reconnect", "Reconectar"),
     ("YouTube stopped accepting your account, so KuroMusic went back to browsing as a guest. Connect again in Settings · Integrations.", "YouTube dejó de aceptar tu cuenta, así que KuroMusic volvió a navegar como invitado. Vuelve a conectarla en Ajustes · Integraciones."),
     ("Sign out", "Cerrar sesión"),
-    ("Checking...", "Comprobando..."),
     ("Connected", "Conectado"),
     ("Waiting for the sign-in window", "Esperando a la ventana de inicio de sesión"),
     ("Session expired · reconnect", "La sesión caducó · reconectar"),
